@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Signup Page</title>
+    <link rel="stylesheet" href="signup.css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="left">
+            <div>
+                <img src="Screenshot (859).png" alt="Headphones and Notebooks">
+                <h1>The best way to study.<br>Register for free.</h1>
+            </div>
+        </div>
+        <div class="right">
+            <h2>Register</h2>
+            <div class="social-login">
+                <button class="google-btn">Continue with Google</button>
+                <button class="facebook-btn">Continue with Facebook</button>
+            </div>
+            <form id="signup-form" action="#" method="POST">
+                <div class="input-group">
+                    <label for="name">Name<strong style="color: red;">*</strong></label>
+                    <input type="text" name="Name" id="Name" required pattern="[A-Za-z]+"
+                        title="Name should only contain letters.">
+                </div>
+                <div class="input-group">
+                    <label for="password">Password<strong style="color: red;">*</strong></label>
+                    <input type="password" id="password" placeholder="••••••••" required
+                        pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}"
+                        title="Password must be at least 8 characters long, contain at least one uppercase letter, one lowercase letter, one number, and one special character.">
+                </div>
+                <div class="input-group">
+                    <label for="confirm_password">Confirm Password<strong style="color: red;">*</strong></label>
+                    <input type="password" name="confirm_password" id="confirm_password" required
+                        title="Please confirm your password.">
+                </div>
+                <div class="input-group">
+                    <label for="phn">Mobile Number<strong style="color: red;">*</strong></label>
+                    <input type="text" name="phn" id="phn" placeholder="Enter a 10-digit number" required
+                        pattern="[0-9]{10}">
+                </div>
+                <div class="input-group">
+                    <label for="email">Email<strong style="color: red;">*</strong></label>
+                    <input type="email" id="email" placeholder="user@email.com" required>
+                </div>
+                <div class="input-group">
+                    <label for="dob">Date of Birth<strong style="color: red;">*</strong></label>
+                    <div style="display: flex; gap: 10px;">
+                        <input type="date" name="" id="dob" required>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label for="gen">Gender<strong style="color: red;">*</strong></label>
+                    <select name="gen" id="gen" required>
+                        <option value="Select" style="color:#555 ;">Select</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label for="pin">Pincode</label>
+                    <input type="text" name="pin" id="pin" pattern="[0-9]{6}">
+                </div>
+                <div class="input-group">
+                    <label for="pin">City</label>
+                    <input type="text" name="pin" id="city">
+                </div>
+                <div class="input-group">
+                    <label for="pin">State</label>
+                    <input type="text" name="pin" id="state">
+                </div>
+                <div class="input-group">
+                    <label for="pin">College Name</label>
+                    <input type="text" name="pin" id="college">
+                </div>
+                <div class="input-group">
+                    <label for="pin">Profession<strong style="color: red;">*</strong></label>
+                    <select name="profession" id="profession" required>
+                        <option value="Select">Select</option>
+                        <option value="Student">Student</option>
+                        <option value="Faculty">Faculty</option>
+                        <option value="Professor">Professor</option>
+                    </select>
+                </div>
+                <button type="submit" class="signup-btn">Sign Up</button>
+            </form>
+        </div>
+    </div>
+</body>
+
+</html>
+<script>
+
+    document.getElementById('signup-form').addEventListener('submit', async function (event) {
+        event.preventDefault();
+        event.stopPropagation();
+
+        console.log("Form submission started..."); // Check if this runs
+        // Gather form data
+        const name = document.getElementById('Name').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const password = document.getElementById('password').value.trim();
+        const confirmPassword = document.getElementById('confirm_password').value.trim();
+        const phone = document.getElementById('phn').value.trim();
+        const dob = document.getElementById('dob').value;
+        const gender = document.getElementById('gen').value;
+        const pincode = document.getElementById('pin').value.trim();
+        const city = document.getElementById('city').value.trim();
+        const state = document.getElementById('state').value.trim();
+        const college = document.getElementById('college').value.trim();
+        const profession = document.getElementById('profession').value;
+
+        // Validation logic
+        if (
+            !name ||
+            !email ||
+            !password ||
+            !confirmPassword ||
+            !phone ||
+            !dob ||
+            gender === "Select" ||
+            !pincode ||
+            !city ||
+            !state ||
+            !college ||
+            profession === "Select"
+        ) {
+            alert("Please fill in all required fields.");
+            return;
+        }
+
+        if (password !== confirmPassword) {
+            alert("Passwords do not match!");
+            return;
+        }
+
+        // Create user object
+        const user = {
+            name,
+            email,
+            password,
+            phone,
+            dob,
+            gender,
+            pincode,
+            city,
+            state,
+            college,
+            profession,
+            isSignedUp: true,
+        };
+
+        try {
+            // Fetch db.json and append user data
+            console.log("Sending data to the server..."); // Check if the request is being made
+            const response = await fetch('http://localhost:8000/users', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(user),
+            });
+            window.location.replace('../HomePage/homePage.html?signup=success');
+
+            console.log("Signup successful!");
+        } catch (error) {
+            console.error("Error:", error);
+            alert("Error during signup. Please try again.");
+        }
+    });
+    
+</script>

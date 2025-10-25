@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exam Results</title>
+    <link rel="stylesheet" href="Test.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #e6f7ff;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 20px;
+            background-color: #58a6ff;
+            color: #ffffff;
+            border-radius: 8px;
+        }
+
+        .result-summary {
+            margin: 20px 0;
+            padding: 20px;
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .result-summary h2 {
+            margin-bottom: 15px;
+            color: #003366;
+        }
+
+        .summary-details {
+            display: flex;
+            justify-content: space-between;
+            font-size: 16px;
+        }
+
+        .question-analysis {
+            margin-top: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            background-color: #ffffff;
+        }
+
+        th, td {
+            border: 1px solid #87CEEB;
+            padding: 10px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #58a6ff;
+            color: #ffffff;
+        }
+
+        .controls {
+            margin-top: 20px;
+            text-align: center;
+        }
+        
+        .controls button {
+            margin-right: 10px;
+            background-color: #58a6ff;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .controls button:hover {
+            background-color: #3d4c68;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Database Management System: Weekly Test Results</h1>
+        </header>
+
+        <div class="result-summary">
+            <h2>Result Summary</h2>
+            <div class="summary-details">
+                <p><strong>Name:</strong> Georgia</p>
+                <p><strong>Total Questions:</strong> 10</p>
+                <p><strong>Answered:</strong> 9</p>
+                <p><strong>Correct:</strong> 8</p>
+                <p><strong>Score:</strong> 7.67 / 10</p>
+            </div>
+        </div>
+
+        <div class="question-analysis">
+            <h2>Question Analysis</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Q. No</th>
+                        <th>Attempted</th>
+                        <th>Correct</th>
+                        <th>Marks Awarded</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td>Yes</td>
+                        <td>Yes</td>
+                        <td>+1</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>Yes</td>
+                        <td>No</td>
+                        <td>-0.33</td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>Yes</td>
+                        <td>Yes</td>
+                        <td>+1</td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td>No</td>
+                        <td>-</td>
+                        <td>0</td>
+                    </tr>
+                    <tr>
+                        <td>5</td>
+                        <td>Yes</td>
+                        <td>Yes</td>
+                        <td>+1</td>
+                    </tr>
+                    <tr>
+                        <td>6</td>
+                        <td>Yes</td>
+                        <td>Yes</td>
+                        <td>+1</td>
+                    </tr>
+                    <tr>
+                        <td>7</td>
+                        <td>Yes</td>
+                        <td>Yes</td>
+                        <td>+1</td>
+                    </tr>
+                    <tr>
+                        <td>8</td>
+                        <td>Yes</td>
+                        <td>Yes</td>
+                        <td>+1</td>
+                    </tr>
+                    <tr>
+                        <td>9</td>
+                        <td>Yes</td>
+                        <td>Yes</td>
+                        <td>+1</td>
+                    </tr>
+                    <tr>
+                        <td>10</td>
+                        <td>Yes</td>
+                        <td>Yes</td>
+                        <td>+1</td>
+                    </tr>
+                    <!-- Add rows for remaining questions -->
+                </tbody>
+            </table>
+        </div>
+
+        <div class="controls">
+            <button id="download">Download Result</button>
+            <button onclick="window.location.href='instruct.html'">Retake Test</button>
+        </div>
+    </div>
+</body>
+<script>
+    document.getElementById('download').addEventListener('click',function(){
+        const link=document.createElement('a');
+        link.href='dbms.pdf';
+        link.download='Test.pdf';
+        link.click();
+    })
+</script>
+
+</html>

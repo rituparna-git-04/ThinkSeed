@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saved Files</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #004080, #0080ff);
+            margin: 0;
+            padding: 0;
+            color: #fff;
+        }
+        .container {
+            max-width: 600px;
+            margin: 40px auto;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        .header {
+            background-color: #004080;
+            color: white;
+            padding: 20px;
+            border-radius: 10px 10px 0 0;
+            text-align: center;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 24px;
+        }
+        .file-list {
+            margin-top: 20px;
+            list-style-type: none;
+            padding: 0;
+        }
+        .file-list li {
+            background-color: #1e2060;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 5px;
+            display: flex;
+            justify-content: space-between;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Saved Files</h1>
+        </div>
+        <ul class="file-list" id="file-list">
+            <!-- Files will be listed here -->
+        </ul>
+    </div>
+
+    <script>
+        var uploadedFiles = JSON.parse(localStorage.getItem('uploadedFiles')) || [];
+
+        function displayFiles() {
+            var fileList = document.getElementById('file-list');
+            fileList.innerHTML = '';
+
+            uploadedFiles.forEach(function(file, index) {
+                console.log(index)
+                console.log(file.name)
+                var listItem = document.createElement('li');
+                listItem.innerHTML = `<span>${file.name} (${file.category})</span>`;
+                listItem.onclick = function() { openFile(file.file); };
+                fileList.appendChild(listItem);
+            });
+        }
+
+        function openFile(fileName) {
+            var url = URL.createObjectURL(new Blob([fileName], { type: 'application/octet-stream' }));
+            var a = document.createElement('a');
+            a.href = url;
+            a.download = fileName;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+        }
+
+        displayFiles();
+    </script>
+</body>
+</html>

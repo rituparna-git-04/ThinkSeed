@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyWall Profile</title>
+    <link rel="stylesheet" href="wall.css">
+    <style>
+        /* General Styles for the Edit Modal */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            overflow-y: auto;
+            /* Allows scrolling if content overflows */
+        }
+
+        .modal-content {
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            width: 80%;
+            max-width: 500px;
+            max-height: 90vh;
+            /* Prevents modal from becoming too tall */
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            position: relative;
+            overflow-y: auto;
+            /* Scrollable content inside the modal */
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: transparent;
+            border: none;
+            font-size: 1.5em;
+            color: #333;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .close-btn:hover {
+            color: #0077b6;
+        }
+
+        h3.modal-title {
+            font-size: 1.5em;
+            color: #333;
+            text-align: center;
+            margin: 0;
+        }
+
+
+        label {
+            font-size: 1em;
+            color: #555;
+            margin-bottom: 5px;
+        }
+
+        input[type="text"],
+        input[type="email"] {
+            width: calc(100% - 20px);
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 1em;
+            margin-bottom: 15px;
+        }
+
+        button {
+            background-color: #0077b6;
+            color: #fff;
+            padding: 8px 15px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #005f8e;
+        }
+
+        /* Ensure clear separation between sections */
+        h4 {
+            font-size: 1.2em;
+            color: #0077b6;
+            margin-bottom: 10px;
+            text-align: left;
+        }
+
+        /* Style for the form inputs */
+        .form-input {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 15px;
+        }
+
+        .form-input label {
+            margin-bottom: 5px;
+        }
+
+        .form-input input {
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 1em;
+            width: calc(100% - 16px);
+        }
+
+        .modal-title {
+            color: #333;
+            text-align: center;
+        }
+
+        .skills-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            /* Space between the title and button */
+            margin-bottom: 10px;
+        }
+
+        .skills-header h4 {
+            margin: 0;
+            font-size: 1.2em;
+            color: #0077b6;
+        }
+
+        .add-skill-btn {
+            background-color: #0077b6;
+            color: #fff;
+            border: none;
+            border-radius: 50%;
+            font-size: 1.2em;
+            padding: 5px 10px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .add-skill-btn:hover {
+            background-color: #005f8e;
+        }
+
+        #addSkillContainer {
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        #newSkillInput {
+            padding: 8px;
+            font-size: 1em;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            flex-grow: 1;
+        }
+
+        .achievements-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            /* Space between the title and button */
+            margin-bottom: 10px;
+        }
+
+        .achievements-header h4 {
+            margin: 0;
+            font-size: 1.2em;
+            color: #0077b6;
+        }
+
+        .add-achievement-btn {
+            background-color: #0077b6;
+            color: #fff;
+            border: none;
+            border-radius: 50%;
+            font-size: 1.2em;
+            padding: 5px 10px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .add-achievement-btn:hover {
+            background-color: #005f8e;
+        }
+
+        #addAchievementContainer {
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        #newAchievementInput {
+            padding: 8px;
+            font-size: 1em;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            flex-grow: 1;
+        }
+
+        .remove-skill-btn,
+        .remove-achievement-btn {
+            background-color: #005f8e;
+            color: #fff;
+            border: none;
+            border-radius: 50%;
+            font-size: 1.3em;
+            padding: 2px 10px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            text-align: end;
+            position: absolute;
+            right: 200px;
+            margin-block: -5px;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 600px) {
+            .modal-content {
+                width: 90%;
+            }
+
+            input[type="text"],
+            input[type="email"] {
+                font-size: 0.9em;
+                padding: 6px;
+            }
+
+            button {
+                padding: 6px 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <main class="main-content">
+            <!-- Profile Header -->
+            <section class="profile-header">
+                <div class="header-left">
+                    <h1>MyWall</h1>
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTm3ld0xMnALQBv_-kFz5j3tI2SXchhc2JVbg&s"
+                        class="logo" alt="ThinkSeed Logo">
+                    <h3>ThinkSeed</h3>
+                </div>
+                <div class="avatar">
+                    <img class="img" src="image.png" alt="Profile Picture"><br>
+                    <button class="change-image-btn">Change Image</button>
+                    <input type="file" id="image-upload" accept="image/*" style="display: none;">
+                </div>
+            </section>
+
+            <!-- Profile Details -->
+            <section class="profile-details">
+                <div>
+                    <h3>Profile Details</h3>
+                    <button class="edit-btn" onclick="editProfile()">Edit Profile Details</button>
+                </div>
+                <div class="details">
+                    <div class="personal-info">
+                        <h4>Personal Details</h4>
+                        <p><strong>Name:</strong> <span id="name">Aditi</span></p>
+                        <p><strong>Mobile No:</strong> <span id="mobile">9934851279</span></p>
+                        <p><strong>Email:</strong> <span id="email">abc123@gmail.com</span></p>
+                        <p><strong>Living City/Town:</strong> <span id="city">Not Available</span></p>
+                    </div>
+                    <div class="academic-info">
+                        <h4>Academic Details</h4>
+                        <p><strong>Class:</strong><span id="class">12</span></p>
+                        <p><strong>Stream:</strong><span id="stream">CS</span></p>
+                        <p><strong>Board/State Board:</strong><span id="board">CBSE</span></p>
+                        <p><strong>Exams:</strong><span id="exams">JEE</span></p>
+                        <p><strong>Language:</strong><span id="lang">English</span></p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Skills and Achievements -->
+            <section class="skills-achievements">
+                <h3>Skills & Achievements</h3>
+                <div class="skills">
+                    <div class="skills-header">
+                        <h4>Skills</h4>
+                        <button class="add-skill-btn" onclick="showSkillInput()">+</button>
+                    </div>
+                    <ul id="skillsList">
+                        <li>Python <button class="remove-skill-btn" onclick="removeSkill(this)">-</button></li>
+                        <li>Java <button class="remove-skill-btn" onclick="removeSkill(this)">-</button></li>
+                        <li>Web Development (HTML, CSS, JavaScript) <button class="remove-skill-btn"
+                                onclick="removeSkill(this)">-</button></li>
+                        <li>Machine Learning <button class="remove-skill-btn" onclick="removeSkill(this)">-</button>
+                        </li>
+                    </ul>
+                    <div id="addSkillContainer" style="display: none;">
+                        <input type="text" id="newSkillInput" placeholder="Enter new skill">
+                        <button onclick="addSkill()">Add</button>
+                    </div>
+                    <div class="achievements-header">
+                        <h4>Achievements</h4>
+                        <button class="add-achievement-btn" onclick="showAchievementInput()">+</button>
+                    </div>
+                    <ul id="achievementsList">
+                        <li>1st Place in State-Level Coding Competition<button class="remove-achievement-btn"
+                                onclick="removeAchievement(this)">-</button></li>
+                        <li>Recognized as Top Performer in JEE Mock Test<button class="remove-achievement-btn"
+                                onclick="removeAchievement(this)">-</button></li>
+                        <li>Editor of School's Annual Magazine<button class="remove-achievement-btn"
+                                onclick="removeAchievement(this)">-</button></li>
+                    </ul>
+                    <div id="addAchievementContainer" style="display: none;">
+                        <input type="text" id="newAchievementInput" placeholder="Enter new achievement">
+                        <button onclick="addAchievement()">Add</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Social Media Links -->
+            <section class="social-media">
+                <h3>Social Media Links</h3>
+                <div class="links">
+                    <a href="https://linkedin.com/in/aditi" target="_blank">LinkedIn</a>
+                    <a href="https://github.com/aditi" target="_blank">GitHub</a>
+                    <a href="https://twitter.com/aditi" target="_blank">Twitter</a>
+                </div>
+            </section>
+
+            <!-- Bio Section -->
+            <section class="bio">
+                <h3>About Me</h3>
+                <p id="aboutMe">Hello, I am a passionate learner and tech enthusiast. I aim to specialize in
+                    Computer Science
+                    and solve real-world problems using technology.</p>
+                <button class="edit-btn" onclick="editAboutMe()">Edit</button>
+            </section>
+
+            <div id="aboutMeModal" class="modal" style="display: none;">
+                <div class="modal-content">
+                    <span class="close-btn" onclick="closeAboutMeModal()">&times;</span>
+                    <h3 class="modal-title">Edit About Me</h3>
+                    <textarea id="aboutMeInput" rows="6"
+                        style="width: 100%; padding: 10px; font-size: 1em; border-radius: 5px; border: 1px solid #ccc;"></textarea>
+                    <button onclick="saveAboutMe()">Save</button>
+                </div>
+            </div>
+
+            <!-- Profile Visibility Section -->
+            <section class="visibility">
+                <h3>Profile Visibility</h3>
+                <p>Control who can see your profile:</p>
+                <label>
+                    <input type="radio" name="visibility" value="public"> Public
+                </label>
+                <label>
+                    <input type="radio" name="visibility" value="private"> Private
+                </label>
+            </section>
+        </main>
+    </div>
+
+    <!-- Edit Modal -->
+    <div id="editModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h3 class="modal-title">Edit Profile Details</h3>
+            <form id="editForm">
+                <h4>Personal Details</h4>
+                <label for="editName">Name:</label>
+                <input type="text" id="editName"><br>
+
+                <label for="editMobile">Mobile No:</label>
+                <input type="text" id="editMobile"><br>
+
+                <label for="editEmail">Email:</label>
+                <input type="email" id="editEmail"><br>
+
+                <label for="editCity">Living City/Town:</label>
+                <input type="text" id="editCity"><br>
+
+                <h4>Academic Details</h4>
+                <label for="editClass">Class:</label>
+                <input type="text" id="editClass"><br>
+
+                <label for="editStream">Stream:</label>
+                <input type="text" id="editStream"><br>
+
+                <label for="editBoard">Board/State Board:</label>
+                <input type="text" id="editBoard"><br>
+
+                <label for="editExams">Exams:</label>
+                <input type="text" id="editExams"><br>
+
+                <label for="editLanguage">Language:</label>
+                <input type="text" id="editLanguage"><br>
+
+                <button type="button" onclick="saveChanges()">Save Changes</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+
+        document.querySelector(".change-image-btn").addEventListener("click", () => {
+            document.getElementById("image-upload").click();
+        });
+
+        document.getElementById("image-upload").addEventListener("change", (event) => {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    document.querySelector(".avatar .img").src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Open the Edit Modal
+        function editProfile() {
+            document.getElementById("editModal").style.display = "flex";
+            // Pre-fill form with existing values
+            document.getElementById("editName").value = document.getElementById("name").textContent;
+            document.getElementById("editMobile").value = document.getElementById("mobile").textContent;
+            document.getElementById("editEmail").value = document.getElementById("email").textContent;
+            document.getElementById("editCity").value = document.getElementById("city").textContent;
+            document.getElementById("editClass").value = document.getElementById("class").textContent;
+            document.getElementById("editStream").value = document.getElementById("stream").textContent;
+            document.getElementById("editBoard").value = document.getElementById("board").textContent;
+            document.getElementById("editExams").value = document.getElementById("exams").textContent;
+            document.getElementById("editLanguage").value = document.getElementById("lang").textContent;
+        }
+
+        // Close the Edit Modal
+        function closeModal() {
+            document.getElementById("editModal").style.display = "none";
+        }
+
+        // Save Changes from Modal to Main Profile
+        function saveChanges() {
+            document.getElementById("name").textContent = document.getElementById("editName").value;
+            document.getElementById("mobile").textContent = document.getElementById("editMobile").value;
+            document.getElementById("email").textContent = document.getElementById("editEmail").value;
+            document.getElementById("city").textContent = document.getElementById("editCity").value;
+            document.getElementById("class").textContent = document.getElementById("editClass").value;
+            document.getElementById("stream").textContent = document.getElementById("editStream").value;
+            document.getElementById("board").textContent = document.getElementById("editBoard").value;
+            document.getElementById("exams").textContent = document.getElementById("editExams").value;
+            document.getElementById("lang").textContent = document.getElementById("editLanguage").value;
+            closeModal();
+            alert("Profile updated successfully!");
+        }
+
+        function showSkillInput() {
+            document.getElementById('addSkillContainer').style.display = 'block';
+        }
+
+        function addSkill() {
+            var newSkill = document.getElementById('newSkillInput').value;
+            if (newSkill) {
+                var skillsList = document.getElementById('skillsList');
+                var li = document.createElement('li');
+                li.textContent = newSkill;
+                var removeBtn = document.createElement('button');
+                removeBtn.textContent = '-';
+                removeBtn.className = 'remove-skill-btn';
+                removeBtn.onclick = function () {
+                    removeSkill(removeBtn);
+                };
+                li.appendChild(removeBtn);
+                skillsList.appendChild(li);
+                document.getElementById('newSkillInput').value = '';
+                document.getElementById('addSkillContainer').style.display = 'none';
+            }
+        }
+
+        function removeSkill(button) {
+            var skill = button.parentElement;
+            if (window.confirm('Do you want to remove this skill?')) {
+                skill.remove();
+            }
+        }
+
+        function showAchievementInput() {
+            document.getElementById('addAchievementContainer').style.display = 'block';
+        }
+
+        function addAchievement() {
+            var newAchievement = document.getElementById('newAchievementInput').value;
+            if (newAchievement) {
+                var achievementsList = document.getElementById('achievementsList');
+                var li = document.createElement('li');
+                li.textContent = newAchievement;
+                var removeBtn = document.createElement('button');
+                removeBtn.textContent = '-';
+                removeBtn.className = 'remove-achievement-btn';
+                removeBtn.onclick = function () {
+                    removeAchievement(removeBtn);
+                };
+                li.appendChild(removeBtn);
+                achievementsList.appendChild(li);
+                document.getElementById('newAchievementInput').value = '';
+                document.getElementById('addAchievementContainer').style.display = 'none';
+            }
+        }
+
+        function removeAchievement(button) {
+            var achievement = button.parentElement;
+            achievement.remove();
+            alert('Achievement removed.');
+        }
+
+        function editAboutMe() {
+            const aboutMeText = document.getElementById("aboutMe").textContent;
+            document.getElementById("aboutMeInput").value = aboutMeText; // Pre-fill textarea
+            document.getElementById("aboutMeModal").style.display = "flex";
+        }
+
+        // Close the About Me Modal
+        function closeAboutMeModal() {
+            document.getElementById("aboutMeModal").style.display = "none";
+        }
+
+        // Save the updated About Me content
+        function saveAboutMe() {
+            const updatedText = document.getElementById("aboutMeInput").value.trim();
+            if (updatedText) {
+                document.getElementById("aboutMe").textContent = updatedText;
+                closeAboutMeModal();
+                alert("About Me updated successfully!");
+            } else {
+                alert("Please enter valid content.");
+            }
+        }
+
+        console.log("Wall script loaded and executed.");
+
+        document.addEventListener('DOMContentLoaded', fetchWallData);
+
+        async function fetchWallData() {
+            console.log("Fetching data for the wall...");
+
+            try {
+                const response = await fetch('http://localhost:8000/users');
+                if (!response.ok) {
+                    throw new Error(`Failed to fetch posts. HTTP Status: ${response.status}`);
+                }
+
+                const users = await response.json();
+                console.log("Fetched posts:", users);
+
+                //renderPosts(posts);
+                /*users.forEach(user => {
+                    console.log("User Name:", user.name);
+                });*/
+                if (users.length) {
+                    const lastUser = users[users.length - 1];
+                    console.log("User Name:", lastUser.name);
+                    document.getElementById("name").textContent=lastUser.name;
+
+                    document.getElementById("mobile").textContent=lastUser.phone;
+
+                    document.getElementById("email").textContent=lastUser.email;
+
+                    document.getElementById("city").textContent=lastUser.city;
+                    
+                };
+            } catch (error) {
+                console.error("Error while fetching wall data:", error);
+                alert("An error occurred while loading the wall. Please try again later.");
+            }
+        }
+
+        function renderPosts(posts) {
+            const wallContainer = document.getElementById('wall-container'); // Ensure this ID matches your HTML structure.
+
+            if (!wallContainer) {
+                console.error("Wall container not found in the DOM.");
+                return;
+            }
+
+            if (posts.length === 0) {
+                wallContainer.innerHTML = '<p>No posts available yet.</p>';
+                return;
+            }
+
+            // Clear any existing content
+            wallContainer.innerHTML = '';
+
+            // Dynamically create and append posts
+            posts.forEach(post => {
+                const postElement = document.createElement('div');
+                postElement.classList.add('post');
+
+                postElement.innerHTML = `
+            <h2>${post.title}</h2>
+            <p>${post.content}</p>
+            <p><strong>Author:</strong> ${post.author}</p>
+            <p><small>${new Date(post.timestamp).toLocaleString()}</small></p>
+        `;
+
+                wallContainer.appendChild(postElement);
+            });
+
+            console.log("Posts rendered successfully.");
+        }
+    </script>
+</body>
+
+</html>

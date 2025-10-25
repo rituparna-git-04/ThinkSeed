@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community Discussion</title>
+    <link rel="stylesheet" href="openforum.css">
+</head>
+<style>
+    .uploaded-file {
+        margin-top: 10px;
+        font-size: 17px;
+        color: #285280;
+    }
+
+    .uploaded-file .file-link {
+        text-decoration: none;
+        color: #007bff;
+    }
+
+    .uploaded-file .file-link:hover {
+        text-decoration: underline;
+        color: red;
+    }
+</style>
+
+<body>
+    <!-- Top Navigation -->
+    <header class="top-nav">
+        <div class="logo">ThinkSeed Community</div>
+        <button class="exit-btn" onclick="window.location.href='../HomePage/homePage.html'">Exit</button>
+    </header>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <h3>ThinkSeed Batch<br>Computer Science & IT</h3>
+            <ul>
+                <li><a href="#" class="active">Open Forum</a></li>
+                <li><a href="/MyWall/wall.html">Profile</a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="content">
+            <!-- Channel Header -->
+            <div class="channel-header">
+                <h2>Open Forum</h2>
+                <div class="notifications">
+                    <span class="icon-bell" onclick="notif()">🔔</span>
+                </div>
+            </div>
+
+            <!-- Tabs for All Posts and My Posts -->
+            <nav class="tabs">
+                <a href="#" class="tab active">All Posts</a>
+            </nav>
+
+            <!-- Posts Section -->
+            <div class="posts">
+                <!-- Post Item 1 -->
+                <div class="post">
+                    <div class="post-header">
+                        <div class="avatar">B</div>
+                        <div class="post-info">
+                            <h4>Bikram</h4>
+                            <p>3 days ago</p>
+                        </div>
+                    </div>
+                    <p class="post-content">I have completed only one subject. Is it possible to score 70+ marks in 82
+                        days? Please give me some advice.</p>
+                    <div class="post-actions">
+                        <span>😂 2</span>
+                        <a href="#" class="react-btn">React</a>
+                        <a href="#">Comment</a>
+                        <span>1 Comment </span>
+                    </div>
+                </div>
+
+                <!-- Post Item 2 -->
+                <div class="post">
+                    <div class="post-header">
+                        <div class="avatar">M</div>
+                        <div class="post-info">
+                            <h4>Mukesh</h4>
+                            <p>4 days ago</p>
+                        </div>
+                    </div>
+                    <p class="post-content">Is set theory properly covered in the Khazana lectures? Please let me know.
+                        🙏</p>
+                    <div class="post-actions">
+                        <span>😊</span>
+                        <a href="#" class="react-btn">React</a>
+                        <a href="#">Comment</a>
+                        <span>1 Comment </span>
+                    </div>
+                </div>
+
+                <!-- Post Item 3 -->
+                <div class="post">
+                    <div class="post-header">
+                        <div class="avatar">R</div>
+                        <div class="post-info">
+                            <h4>Rohit</h4>
+                            <p>5 days ago</p>
+                        </div>
+                    </div>
+                    <p class="post-content">Does anyone have notes on database normalization? I need them for the
+                        upcoming exams.</p>
+                    <div class="post-actions">
+                        <span>👍 5</span>
+                        <a href="#" class="react-btn">React</a>
+                        <a href="#">Comment</a>
+                        <span>2 Comments </span>
+                    </div>
+                </div>
+
+                <!-- Post Item 4 -->
+                <div class="post">
+                    <div class="post-header">
+                        <div class="avatar">A</div>
+                        <div class="post-info">
+                            <h4>Anita</h4>
+                            <p>6 days ago</p>
+                        </div>
+                    </div>
+                    <p class="post-content">Can anyone explain how to implement a binary search algorithm in Python?</p>
+                    <div class="post-actions">
+                        <span>💡 3</span>
+                        <a href="#" class="react-btn">React</a>
+                        <a href="#">Comment</a>
+                        <span>3 Comments </span>
+                    </div>
+                </div>
+
+                <!-- Post Item 5 -->
+                <div class="post">
+                    <div class="post-header">
+                        <div class="avatar">S</div>
+                        <div class="post-info">
+                            <h4>Sana</h4>
+                            <p>1 week ago</p>
+                        </div>
+                    </div>
+                    <p class="post-content">Any recommendations on resources for learning data structures and
+                        algorithms?</p>
+                    <div class="post-actions">
+                        <span>📚 4</span>
+                        <a href="#" class="react-btn">React</a>
+                        <a href="#">Comment</a>
+                        <span>5 Comments </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Floating Action Button and Upload Button -->
+            <div class="fab-container">
+                <button class="upload-btn" onclick="togglePostBox()">Upload Post</button>
+                <button class="fab">+</button>
+            </div>
+
+
+            <div class="post-upload-box" id="postUploadBox">
+                <textarea id="postContent" placeholder="Type your post here..."></textarea>
+                <div class="upload-options">
+                    <input type="file" id="fileUpload" />
+                    <button onclick="submitPost()">Submit Post</button>
+                    <button onclick="togglePostBox()">Cancel</button>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+
+</html>
+<script>
+
+    function notif() {
+        alert('No new notifications.')
+    }
+    // Function to toggle the post upload box visibility
+    function togglePostBox() {
+        const postBox = document.getElementById('postUploadBox');
+        postBox.style.display = (postBox.style.display === 'none' || postBox.style.display === '') ? 'block' : 'none';
+        if (postBox.style.display === 'block') {
+            postBox.style.top = '50%';
+            postBox.style.left = '50%';
+            postBox.style.transform = 'translate(-50%, -50%)'; // Center the box
+            postBox.style.zIndex = '100'; // Ensure the box appears above other content
+        }
+    }
+
+    // Function to submit the post
+    function submitPost() {
+        const postContent = document.getElementById('postContent').value;
+        const fileUpload = document.getElementById('fileUpload').files[0];
+
+        if (postContent || fileUpload) {
+            // Create a new post element
+            const postsContainer = document.querySelector('.posts');
+            const newPost = document.createElement('div');
+            newPost.classList.add('post');
+
+            // Generate avatar and current date
+            const userName = "You"; // Replace with actual user name if available
+            const currentDate = new Date().toLocaleDateString();
+
+            // Prepare file details (if a file is uploaded)
+            let fileNameHtml = "";
+            if (fileUpload) {
+                const fileUrl = URL.createObjectURL(fileUpload); // Create a temporary URL for the file
+                fileNameHtml = `
+                    <p class="uploaded-file">
+                        📎 Attached File: <a href="${fileUrl}" download="${fileUpload.name}" class="file-link">${fileUpload.name}</a>
+                    </p>`;
+            }
+
+            // Set the post HTML structure
+            newPost.innerHTML = `
+                <div class="post-header">
+                    <div class="avatar">${userName.charAt(0)}</div>
+                    <div class="post-info">
+                        <h4>${userName}</h4>
+                        <p>${currentDate}</p>
+                    </div>
+                </div>
+                <p class="post-content">${postContent}</p>
+                ${fileNameHtml}
+                <div class="post-actions">
+                    <span class="reaction-count">👍 0</span>
+                    <a href="#" class="react-btn">React</a>
+                    <a href="#" class="comment-btn">Comment</a>
+                    <span class="comment-count">0 Comments</span>
+                </div>
+                <div class="comments-section" style="display: none;">
+                    <textarea placeholder="Add a comment..."></textarea>
+                    <button class="add-comment-btn">Add Comment</button>
+                    <ul class="comments-list"></ul>
+                </div>
+            `;
+
+            // Append the new post to the posts container
+            postsContainer.prepend(newPost); // Add at the top of the list
+
+            // Attach event listeners to the new buttons
+            attachEventListeners(newPost);
+
+            // Reset the input fields
+            document.getElementById('postContent').value = '';
+            document.getElementById('fileUpload').value = '';
+
+            // Hide the post upload box
+            togglePostBox();
+
+            alert('Post submitted!');
+        } else {
+            alert('Please type a message or upload a file.');
+        }
+    }
+
+    // Attach event listeners for React and Comment buttons
+    function attachEventListeners(postElement) {
+        const reactBtn = postElement.querySelector('.react-btn');
+        const commentBtn = postElement.querySelector('.comment-btn');
+        const commentsSection = postElement.querySelector('.comments-section');
+        const addCommentBtn = postElement.querySelector('.add-comment-btn');
+        const commentsList = postElement.querySelector('.comments-list');
+        const reactionCount = postElement.querySelector('.reaction-count');
+        const commentCount = postElement.querySelector('.comment-count')
+
+        // React button functionality
+        reactBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            let count = parseInt(reactionCount.textContent.match(/\d+/)[0]);
+            count++;
+            reactionCount.textContent = `👍 ${count}`;
+        });
+
+
+
+        // Comment button functionality
+        commentBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            commentsSection.style.display = commentsSection.style.display === 'none' ? 'block' : 'none';
+        });
+
+        // Add comment functionality
+        addCommentBtn.addEventListener('click', () => {
+            const commentInput = commentsSection.querySelector('textarea');
+            const commentText = commentInput.value.trim();
+
+            if (commentText) {
+                const newComment = document.createElement('li');
+                newComment.textContent = commentText;
+                commentsList.appendChild(newComment);
+
+                // Clear the input field
+                commentInput.value = '';
+            } else {
+                alert('Please enter a comment.');
+            }
+            let count = parseInt(commentCount.textContent.match(/\d+/)[0]);
+            count++;
+            commentCount.textContent = `${count} comments`;
+        });
+    }
+
+    // Attach event listeners to existing posts on page load
+    document.querySelectorAll('.post').forEach(attachEventListeners);
+</script>
+<style>
+    /* Comments Section */
+    .comments-section {
+        margin-top: 10px;
+        padding: 10px;
+        background-color: #f9f9f9;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+    }
+
+    .comments-section textarea {
+        width: 100%;
+        height: 50px;
+        padding: 10px;
+        margin-bottom: 10px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        resize: none;
+        font-family: Arial, sans-serif;
+        font-size: 14px;
+    }
+
+    .comments-section button {
+        display: inline-block;
+        padding: 8px 12px;
+        font-size: 14px;
+        font-weight: bold;
+        color: #fff;
+        background-color: #007bff;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+    }
+
+    .comments-section button:hover {
+        background-color: #0056b3;
+    }
+
+    .comments-list {
+        list-style-type: none;
+        margin: 10px 0 0 0;
+        padding: 0;
+        font-family: Arial, sans-serif;
+        font-size: 14px;
+    }
+
+    .comments-list li {
+        padding: 5px 10px;
+        background-color: #ffffff;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        margin-bottom: 5px;
+        word-wrap: break-word;
+    }
+</style>

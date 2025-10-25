@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Resources</title>
+    <link rel="stylesheet" href="view-resources.css">
+</head>
+<style>
+    /* General Styles */
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        background-color: #f8f9fa;
+        color: #333;
+    }
+
+    /* Header */
+    .header {
+        background-color: #007bff;
+        color: white;
+        padding: 20px;
+        text-align: center;
+    }
+
+    /* Search Bar */
+    .search-container {
+        display: flex;
+        justify-content: center;
+        margin: 20px 0;
+    }
+
+    .search-container input {
+        padding: 10px;
+        width: 300px;
+        border: 1px solid #ccc;
+        border-radius: 5px 0 0 5px;
+        outline: none;
+    }
+
+    .search-container button {
+        padding: 10px;
+        border: none;
+        background-color: #007bff;
+        color: white;
+        cursor: pointer;
+        border-radius: 0 5px 5px 0;
+    }
+
+    .search-container button:hover {
+        background-color: #0056b3;
+    }
+
+    .highlight {
+        background-color: yellow;
+    }
+
+    /* Video Grid */
+    .video-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 15px;
+        padding: 20px;
+        margin: 0 auto;
+        max-width: 1200px;
+    }
+
+    .video-container {
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 5px 5px #7eb4f2;
+        overflow: hidden;
+        padding: 10px;
+        transition: transform 0.2s ease-in-out;
+    }
+
+    .video-container:hover {
+        transform: scale(1.05);
+    }
+
+    iframe {
+        width: 100%;
+        height: 150px; /* Reduced the height for smaller video containers */
+        border-radius: 5px;
+    }
+
+    .video-container h2 {
+        font-size: 16px;
+        margin: 10px 0 5px;
+    }
+
+    .video-container p {
+        font-size: 14px;
+        color: #555;
+    }
+
+    /* Resources Section */
+    .resources-container {
+        width: 80%;
+        margin: 20px auto;
+    }
+
+    .resource-category {
+        margin-bottom: 30px;
+    }
+
+    .resource-category h2 {
+        border-bottom: 2px solid #007bff;
+        padding-bottom: 5px;
+        color: #007bff;
+    }
+
+    .resource-category ul {
+        list-style: none;
+        padding: 0;
+    }
+
+    .resource-category ul li {
+        margin: 10px 0;
+        padding: 10px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        background-color: #fff;
+    }
+
+    .resource-category ul li:hover {
+        background-color: #f1f1f1;
+    }
+
+    .resource-category ul li a {
+        text-decoration: none;
+        color: #007bff;
+        font-weight: bold;
+    }
+
+    .resource-category ul li a:hover {
+        text-decoration: underline;
+    }
+</style>
+
+<body>
+    <div class="header">
+        <h1>View Resources</h1>
+    </div>
+
+    <div class="search-container">
+        <input type="text" id="search-bar" placeholder="Search for a resource">
+        <button onclick="performSearch()">Search</button>
+    </div>
+    <div class="resource-category resources-container">
+        <h2>Video Lectures</h2>
+    </div>
+    <main class="video-grid">
+        <div class="video-container">
+            <iframe width="100%" height="315" src="https://www.youtube.com/embed/K9e9L1NTVu8"
+                title="Introduction to HTML" frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+            </iframe>
+            <h2>Introduction to Ethical Hacking</h2>
+            <p><strong>Class 01:</strong> In this video, you will get to know about the meaning of ethical hacking and how to effectively use it.</p>
+        </div>
+        <div class="video-container">
+            <iframe width="100%" height="315" src="https://www.youtube.com/embed//6krIpGPrW_M"
+                title="Introduction to HTML" frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+            </iframe>
+            <h2>How to build a Hacking Lab</h2>
+            <p><strong>Class 02:</strong> In this video, we discuss about how to build a hacking lab that help us to practice out Ethical hacking skills.</p>
+        </div>
+        <div class="video-container">
+            <iframe width="100%" height="315" src="https://www.youtube.com/embed/2-EbmZf6NNg"
+                title="Introduction to HTML" frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+            </iframe>
+            <h2>Kali Linux</h2>
+            <p><strong>Class 03:</strong> Kali Linux is an Advanced Penetration Testing Linux distribution used for Penetration Testing, Ethical Hacking and network security assessments.</p>
+        </div>
+        <div class="video-container">
+            <iframe width="100%" height="315" src="https://www.youtube.com/embed/FvTYxzY4ktY"
+                title="Introduction to HTML" frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+            </iframe>
+            <h2>Computer Networking </h2>
+            <p> <strong>Class 04:</strong>A computer network is a collection of interconnected devices that share resources and information. </p>
+        </div>
+        <div class="video-container">
+            <iframe width="100%" height="315" src="https://www.youtube.com/embed/o-8u64tcerU"
+                title="Introduction to HTML" frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+            </iframe>
+            <h2><strong>Class 05:</strong> Footprinting and Reconnaissance</h2>
+            <p>Footprinting and reconnaissance are two important techniques in cybersecurity that help identify vulnerabilities in a target system and organization</p>
+        </div>
+        <div class="video-container">
+            <iframe width="100%" height="315" src="https://www.youtube.com/embed//QtXMHTLwOfo"
+                title="Introduction to HTML" frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+            </iframe>
+            <h2>Networking Scanning || Part-1</h2>
+            <p><strong>Class 06: </strong>Network scanning is a process that uses packets to gather information about a network or system, such as which devices are active, what services are running on them, and other details. </p>
+        </div>
+        <div class="video-container">
+            <iframe width="100%" height="315" src="https://www.youtube.com/embed/Y2iK8XMrr-4"
+                title="Introduction to HTML" frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+            </iframe>
+            <h2>Networking Scanning || Part-2</h2>
+            <p><strong>Class 07: </strong>Network scanning is a process that uses packets to gather information about a network or system, such as which devices are active, what services are running on them, and other details. </p>
+        </div>
+        <div class="video-container">
+            <iframe width="100%" height="315" src="https://www.youtube.com/embed/6CAFvQaSmUw"
+                title="Introduction to HTML" frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+            </iframe>
+            <h2>Enumeration</h2>
+            <p><strong>Class 08: </strong>Enumeration is the process of gathering information about a network and its resources in ethical hacking. It's often the first step in the ethical hacking process and can help identify weaknesses in a system. </p>
+        </div>
+        <div class="video-container">
+            <iframe width="100%" height="315" src="https://www.youtube.com/embed/tf6eM0kvs_A"
+                title="Introduction to HTML" frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+            </iframe>
+            <h2>Vulnerability Analysis Tutorial</h2>
+            <p><strong>Class 09: </strong>Vulnerability analysis in ethical hacking is a process that uses specialized tools to identify and fix security weaknesses in an organization's systems and networks</p>
+        </div>
+        <div class="video-container">
+            <iframe width="100%" height="315" src="https://www.youtube.com/embed/mz6l2RfBL8U"
+                title="Introduction to HTML" frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+            </iframe>
+            <h2>System Hacking</h2>
+            <p><strong>Class 10:</strong>It means gaining unauthorized access to a system and its resources. The initial very important step of system hacking is password cracking.</p>
+        </div>
+        <div class="video-container">
+            <iframe width="100%" height="315" src="https://www.youtube.com/embed/NEH8ThqGZnM"
+                title="Introduction to HTML" frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+            </iframe>
+            <h2>Steganography</h2>
+            <p><strong>Class 11: </strong>Steganography is a technique used to hide information in seemingly normal files, such as images, audio, or text, to make it invisible to the naked eye. </p>
+        </div>
+        <div class="video-container">
+            <iframe width="100%" height="315" src="https://www.youtube.com/embed/IXZhf7jVAkg"
+                title="Introduction to HTML" frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+            </iframe>
+            <h2>Malware and Threats</h2>
+            <p><strong>Class 12: </strong>Malware includes computer viruses, worms, Trojan horses, ransomware, spyware, and other malicious programs.</p>
+        </div>
+        
+    </main>
+    <!-- Resources Section -->
+    <div class="resources-container">
+        <!-- Category 1 -->
+        <div class="resource-category">
+            <h2>Books</h2>
+            <ul>
+                <li>
+                    <a href="files/algorithms_book.pdf" download>Guide Book</a>
+                    <p>A comprehensive guide to Ethical Hacking and its ways.</p>
+                </li>
+                <li>
+                    <a href="files/data_science_basics.pdf" download>Computer Networking Basics</a>
+                    <p>Introduction to the core concepts of computer networks.</p>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Category 2 -->
+        <div class="resource-category">
+            <h2>Practice Papers</h2>
+            <ul>
+                <li>
+                    <a href="../Files/TYBSC-CS_SEM6_EH_APR19.pdf" download>Etthical Hacking Practice Paper</a>
+                    <p>Enhance your problem-solving skills with these questions.</p>
+                </li>
+                <li>
+                    <a href="../Files/CNCC-question-bank-MRM-2K22.pdf" download>Computer Networks Practice Paper</a>
+                    <p>Prepare for exams with this comprehensive set of questions.</p>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Category 3 -->
+        <div class="resource-category">
+            <h2>Previous Year Questions</h2>
+            <ul>
+                <li>
+                    <a href="../Files/Assignment-ETH-1-SOL-2024.pdf" download>Ethical Hacking Questions</a>
+                    <p>Previous year questions for ethical hacking exams.</p>
+                </li>
+                <li>
+                    <a href="../Files/46.pdf" download>Computer Networking Questions</a>
+                    <p>Review key topics in CN with these questions.</p>
+                </li>
+            </ul>
+        </div>
+    </div>
+</body>
+<script>
+    function performSearch() {
+        const query = document.getElementById("search-bar").value.toLowerCase();
+        const sections = document.querySelectorAll(".resources-container > div");
+
+        sections.forEach(section => {
+            const resources = section.querySelectorAll(".video-container, li");
+            let found = false;
+
+            resources.forEach(resource => {
+                const text = resource.textContent.toLowerCase();
+                if (text.includes(query)) {
+                    resource.style.display = 'block';
+                    resource.innerHTML = resource.innerHTML.replace(
+                        new RegExp(query, 'gi'),
+                        match => `<span class="highlight">${match}</span>`
+                    );
+                    found = true;
+                } else {
+                    resource.style.display = 'block';
+                }
+            });
+
+            // Show the section if at least one resource matches
+            //section.style.display = found ? 'block' : 'none';
+        });
+    }
+</script>
+
+</html>

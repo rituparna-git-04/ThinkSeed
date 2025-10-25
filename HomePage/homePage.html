@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="homePage.css">
+    <title>Education</title>
+    <style>
+        .opendiv {
+            display: grid;
+            grid-template-columns: 40% 60%;
+        }
+
+        .opendiv .para {
+            font-size: 75px;
+            text-align: center;
+            padding-left: 50px;
+            letter-spacing: 5px;
+        }
+
+        .opendiv .para strong {
+            font-weight: lighter;
+            text-decoration: underline;
+            text-decoration-color: rgb(255, 1, 1);
+            animation: fadeUnderline 3s ease-in-out forwards;
+        }
+
+        @keyframes fadeUnderline {
+            0% {
+                text-decoration-color: rgba(255, 158, 1, 0);
+            }
+
+            100% {
+                text-decoration-color: rgb(255, 1, 1);
+            }
+        }
+
+        .mainpara {
+            display: flex;
+            text-align: center;
+            padding-left: 50px;
+            margin-top: -50px;
+        }
+
+        .opendiv img {
+            width: 600px;
+            height: 450px;
+            padding-left: 200px;
+            padding-top: 50px;
+            animation: fadeInOutImage 3s ease-in-out forwards;
+        }
+
+        @keyframes fadeInOutImage {
+            0% {
+                opacity: 0;
+            }
+
+            100% {
+                opacity: 1;
+            }
+        }
+
+        .buttonnn {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            margin-left: 30px;
+            margin-top: 80px;
+            column-gap: 20px;
+        }
+
+        .btnin {
+            padding: 20px;
+            background-color: rgb(0, 170, 255);
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-size: 25px;
+            font-weight: bold;
+            display: flex;
+            justify-content: center;
+            text-decoration: none;
+        }
+
+        .topinst {
+            padding: 35px 30px;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        table {
+            max-width: 100%;
+            background-color: transparent;
+        }
+
+        table {
+            border-collapse: collapse;
+            border-spacing: 0;
+        }
+
+        .what {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 20px;
+            margin: 40px 0;
+        }
+
+        .left-align,
+        .right-align {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            /* Allow them to take full width */
+        }
+
+        .left-align {
+            flex-direction: row;
+            /* Image on the left, text on the right */
+        }
+
+        .right-align {
+            flex-direction: row-reverse;
+            /* Image on the right, text on the left */
+        }
+
+        .whatp {
+            grid-area: text;
+            font-size: 2.5rem;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .whatimg {
+            grid-area: img;
+            width: 550px;
+            padding-left: 100px;
+            margin-top: 0px;
+            height: 350px;
+            padding-top: 50px;
+        }
+
+        .subpara {
+            grid-area: text;
+            font-size: 20px;
+            text-align: center;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .powerimg {
+            width: 500px;
+            display: flex;
+            justify-content: center;
+            /* Centers the image horizontally */
+            align-items: center;
+            /* Centers the image vertically if necessary */
+            margin: 0 auto;
+            /* Ensures image stays centered */
+            height: 400px;
+            margin-right: 100px;
+            margin-top: 20px;
+        }
+
+        .clever {
+            height: 400px;
+            width: 600px;
+            margin-left: 80px;
+        }
+
+        .bluebox {
+            background-color: #0a2540;
+            padding: 100px 0;
+            color: white;
+            text-align: center;
+        }
+
+        .bluebox h2 {
+            font-size: 48px;
+            font-weight: bold;
+            margin: 0;
+        }
+
+        .bluebox p {
+            font-size: 18px;
+            margin-top: 20px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+        }
+
+        .bluebox .about-button {
+            display: inline-block;
+            margin-top: 40px;
+            padding: 15px 30px;
+            font-size: 18px;
+            font-weight: bold;
+            color: white;
+            background-color: #007bff;
+            border: none;
+            border-radius: 8px;
+            text-decoration: none;
+        }
+
+        .bluebox .about-button:hover {
+            background-color: #0056b3;
+        }
+
+        .pp {
+            width: 100%;
+            /*background-image: url('https://t4.ftcdn.net/jpg/01/46/03/07/360_F_146030738_RV2cf6CcoeV0OSwI4665uXEnLeoWyuhG.jpg');
+            */
+            background-color: #0a2540;
+            background-repeat: no-repeat;
+            background-size: cover;
+            margin: 10px 10px;
+            /*border: 10px solid rgba(0, 157, 255, 0.779);*/
+            border-radius: 100px;
+            color: white;
+        }
+
+        .message-box {
+            background-color: #d4edda;
+            /* Green background */
+            color: #155724;
+            /* Dark green text */
+            border: 1px solid #c3e6cb;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 20px auto;
+            text-align: center;
+            width: 90%;
+            max-width: 600px;
+        }
+
+        .logout-button {
+            padding: 5px 10px;
+            background-color: #007BFF;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .logout-button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="message"></div>
+    <div id="msg"></div>
+    <header>
+        <nav class="navbar">
+            <ul id="MenuItems">
+                <li> <a class="webicon" href="#" id="clickMe"
+                        onclick="window.location.reload(); return false;">ThinkSeed</a></li>
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTm3ld0xMnALQBv_-kFz5j3tI2SXchhc2JVbg&s"
+                    alt="Error loading image" class="logo">
+
+                <li> <a href="#" id="clickMe" onclick="alert('You are in home Page')">Home</a></li>
+                <li> <a href="/Exam/eexam.html">e-Exam</a></li>
+                <li> <a href="/OpenForum/openforum.html">Open Forum</a></li>
+                <li> <a href="/Repos/repo.html">Repository</a></li>
+                <li> <a href="/MyWall/wall.html">My Wall</a></li>
+
+
+
+                <div class="right-section">
+                    <div class="login-section">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSOWXwl_HONi9kFuA9BtSCTEQqW-Bi_b7RKaQ&s"
+                            class="icon" alt="">
+                        <!-- <a href="../Login/Signup.html" class="login-link" id="signup">Signup</a> -->
+                        <button id="signup" onclick="handleSignupClick()" class="login-link">SignUp</button>
+                        <button id="logout" style="display: none;" class="logout-button">Logout</button>
+                    </div>
+                </div>
+        </nav>
+    </header>
+    <div class="opendiv">
+        <div>
+            <p class="para">The <strong>identity</strong> platform for education</p>
+            <p class="mainpara">ThinkSeed's unified identity streamlines access, secures student and school data, and
+                boosts learning efficiency.</p>
+            <div class="buttonnn">
+                <a href="/Login/Login.html" class="btnin">Login as a student</a>
+                <a href="/Login/Signup.html" class="btnin">Sign Up as a student</a>
+            </div>
+        </div>
+        <div>
+            <img src="https://community.canvaslms.com/t5/image/serverpage/image-id/92166i9A3E2B9F225436F5?v=v2" alt="">
+        </div>
+    </div>
+    <div class="topinst">
+        <div style="text-align:center;padding-bottom:20px">
+            <label style="font-size:20px">
+                Partnered with
+                <label style="color:blue; font-size:20px">Top Institutions</label>
+                to produce
+                <label style="color:green">Best Quality Education content for Free
+
+                </label>
+            </label>
+        </div>
+        <br>
+        <table width="100%" class="text-center">
+            <tbody>
+                <tr>
+
+
+                    <td class="notranslate">
+                        <a href="https://www.aicte-india.org/">
+                            <img src="https://storage.googleapis.com/swayam2_central/assets/img/swayam_images/NC_logo/AICTE_logo_128.png"
+                                alt="Go to AICTE" width="72px" height="72px">
+                        </a><br>
+                        AICTE
+                    </td>
+
+                    <td class="notranslate">
+                        <a href="https://cec.nic.in/cec/">
+                            <img src="https://storage.googleapis.com/swayam2_central/assets/img/swayam_images/NC_logo/CEC-logo.png"
+                                alt="Go to CEC" width="72px" height="72px">
+                        </a><br>
+                        CEC
+                    </td>
+
+                    <td class="notranslate">
+                        <a href="https://www.ignou.ac.in/">
+                            <img src="https://storage.googleapis.com/swayam2_central/assets/img/swayam_images/NC_logo/IGNOU-logo.png"
+                                alt="Go to IGNOU" width="72px" height="72px">
+                        </a><br>
+                        IGNOU
+                    </td>
+
+                    <td class="notranslate">
+                        <a href="https://www.iimb.ac.in/">
+                            <img src="https://storage.googleapis.com/swayam2_central/assets/img/swayam_images/NC_logo/IIMB_logo_128.png"
+                                alt="Go to IIMB" width="72px" height="72px">
+                        </a><br>
+                        IIMB
+                    </td>
+
+                    <td class="notranslate">
+                        <a href="https://finalmdmsmchserver4.aiimsexams.ac.in/Login">
+                            <img src="https://storage.googleapis.com/swayam2_central/assets/img/swayam_images/NC_logo/INI_logo_2x.png"
+                                alt="Go to INI" width="72px" height="72px">
+                        </a><br>
+                        INI
+                    </td>
+
+                    <td class="notranslate">
+                        <a href="https://ncert.nic.in/">
+                            <img src="https://storage.googleapis.com/swayam2_central/assets/img/swayam_images/NC_logo/NCERT_logo_128.png"
+                                alt="Go to NCERT" width="72px" height="72px">
+                        </a><br>
+                        NCERT
+                    </td>
+
+                    <td class="notranslate">
+                        <a href="https://www.nios.ac.in/">
+                            <img src="https://storage.googleapis.com/swayam2_central/assets/img/swayam_images/NC_logo/NIOS_logo_128.png"
+                                alt="Go to NIOS" width="72px" height="72px">
+                        </a><br>
+                        NIOS
+                    </td>
+
+                    <td class="notranslate">
+                        <a href="https://www.nitttrc.ac.in/">
+                            <img src="https://storage.googleapis.com/swayam2_central/assets/img/swayam_images/NC_logo/NITTTR_logo_128.png"
+                                alt="Go to NITTTR" width="72px" height="72px">
+                        </a><br>
+                        NITTTR
+                    </td>
+
+                    <td class="notranslate">
+                        <a href="https://nptel.ac.in/">
+                            <img src="https://storage.googleapis.com/swayam2_central/assets/img/swayam_images/NC_logo/NPTEL_logo_128.png"
+                                alt="Go to NPTEL" width="72px" height="72px">
+                        </a><br>
+                        NPTEL
+                    </td>
+
+                    <td class="notranslate">
+                        <a href="https://www.ugc.gov.in/">
+                            <img src="https://storage.googleapis.com/swayam2_central/assets/img/swayam_images/NC_logo/UGC_logo_128.png"
+                                alt="Go to UGC" width="72px" height="72px">
+                        </a><br>
+                        UGC
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="what left-align">
+        <img class="whatimg" src="image.png" alt="">
+        <div class="pp">
+            <p class="whatp">
+                What is ThinkSeed?
+            </p>
+            <p class="subpara">ThinkSeed's identity platform, uniquely designed for education,
+                allows schools and applications
+                to secure all identities, control your data, and power classroom learning.</p>
+        </div>
+    </div>
+    <div class="what right-align">
+        <img class="powerimg"
+            src="https://assets.clever.com/website-fallback/files/1.0.8/wp-content/uploads/2024/02/Classroom-2.png"
+            alt="">
+        <div class="pp">
+            <p class="whatp">Power classroom learning</p>
+            <p class="subpara">ThinkSeed offers one secure place for teachers and students
+                to
+                access the applications they love and depend on.
+            </p>
+        </div>
+    </div>
+    <div class="what left-align">
+        <img class="powerimg"
+            src="https://assets.clever.com/website-fallback/files/1.0.8/wp-content/uploads/2024/02/LayeredSecurity-2.png"
+            alt="">
+        <div class="pp">
+            <p class="whatp">Secure all identities</p>
+            <p class="subpara">Our layered security approach provides identity and access
+                management for the entire school community.
+            </p>
+        </div>
+
+    </div>
+    <div class="what right-align">
+        <img class="powerimg"
+            src="https://assets.clever.com/website-fallback/files/1.0.8/wp-content/uploads/2024/02/Interoperable-2.png"
+            alt="">
+        <div class="pp">
+            <p class="whatp">One integration that works everywhere</p>
+            <p class="subpara">Connect all of the data and accounts needed for digital
+                learning
+                in one centralized platform.
+            </p>
+        </div>
+    </div>
+    <div class="what left-align">
+        <img class="clever"
+            src="https://assets.clever.com/website-fallback/files/1.0.8/wp-content/uploads/2024/10/NEXT@Clever-Clever-Website.gif"
+            alt="">
+        <div class="pp">
+            <p class="whatp">Every learning journey starts with identity</p>
+            <p class="subpara">Introducing NEXT@: Explore ThinkSeed's roadmap and vision for
+                securing every identity.
+            </p>
+        </div>
+    </div>
+    <div class="bluebox">
+        <h2>Connecting every student to a world of learning</h2>
+        <p>Every day we work to ensure that students everywhere have instant access to secure digital learning
+            experiences, powered by their unified digital identity.</p>
+        <a href="#" class="about-button">About Us →</a>
+    </div>
+    <!-- Footer Section -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-left">
+                <h2 class="footer-logo">ThinkSeed</h2>
+                <p>Follow Us:</p>
+                <div class="social-icons">
+                    <a href="#" class="social-icon"><img src="https://cdn-icons-png.flaticon.com/128/733/733547.png"
+                            alt="Facebook"></a>
+                    <a href="#" class="social-icon"><img src="https://cdn-icons-png.flaticon.com/128/733/733579.png"
+                            alt="Twitter"></a>
+                    <a href="#" class="social-icon"><img src="https://cdn-icons-png.flaticon.com/128/174/174857.png"
+                            alt="LinkedIn"></a>
+                    <a href="#" class="social-icon"><img src="https://cdn-icons-png.flaticon.com/128/1384/1384060.png"
+                            alt="YouTube"></a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <div class="footer-column">
+                    <h3>Solutions</h3>
+                    <ul>
+                        <li><a href="#">For schools</a></li>
+                        <li><a href="#">For partners</a></li>
+                        <li><a href="#">For teachers</a></li>
+                        <li><a href="#">For parents</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Data & Access</h3>
+                    <ul>
+                        <li><a href="#">Rostering for Partners</a></li>
+                        <li><a href="#">Rostering for Schools</a></li>
+                        <li><a href="#">SSO for Partners</a></li>
+                        <li><a href="#">SSO for Schools</a></li>
+                        <li><a href="#">ThinkSeed LMS Connect for Partners</a></li>
+                        <li><a href="#">ThinkSeed Badges</a></li>
+                        <li><a href="#">ThinkSeed Analytics</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Digital Classroom</h3>
+                    <ul>
+                        <li><a href="#">Classroom Portal</a></li>
+                        <li><a href="#">ThinkSeed Library</a></li>
+                        <li><a href="#">ThinkSeed Messaging</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Identity & Security</h3>
+                    <ul>
+                        <li><a href="#">Identity Management</a></li>
+                        <li><a href="#">Multi-factor Authentication</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Other Products</h3>
+                    <ul>
+                        <li><a href="#">Interoperability</a></li>
+                        <li><a href="#">ThinkSeed Global</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Services</h3>
+                    <ul>
+                        <li><a href="#">ThinkSeed Academy</a></li>
+                        <li><a href="#">Consulting Services</a></li>
+                        <li><a href="#">24/7 Support</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Platform</h3>
+                    <ul>
+                        <li><a href="#">Pricing</a></li>
+                        <li><a href="#">Apps on ThinkSeed</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Our Company</h3>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Trust</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">ThinkSeed DEI</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Help</h3>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Developer Docs</a></li>
+                        <li><a href="#">Resource Library</a></li>
+                        <li><a href="#">Product Releases</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+<script>
+    const fetchUsers = async () => {
+        try {
+            const response = await fetch('http://localhost:8000/users');
+            if (!response.ok) {
+                throw new Error('Failed to fetch user data');
+            }
+            return await response.json();
+        } catch (error) {
+            console.error('Error fetching users:', error);
+            return [];
+        }
+    };
+
+    const handleSignupClick = () => {
+        const signupButton = document.getElementById('signup');
+        const loggedInUser = signupButton.dataset.loggedIn === "true";
+
+        if (loggedInUser) {
+            // When user is logged in, clicking the "Hi [User]" button should not redirect
+            console.log('User is already logged in.');
+        } else {
+            // Redirect to signup page
+            window.location.href = '../Login/signUp.html';
+        }
+    };
+
+    const handleLogoutClick = () => {
+        const isConfirmed = window.confirm('Do you want to logout?');
+        if (isConfirmed) {
+            const signupButton = document.getElementById('signup');
+            signupButton.textContent = "SignUp"; // Change text back to "SignUp"
+            signupButton.dataset.loggedIn = "false"; // Set loggedIn status to false
+    
+            const logoutButton = document.getElementById('logout');
+            logoutButton.style.display = "none"; // Hide the logout button            
+        }
+    }
+
+
+    const displayMessage = (containerId, messageText) => {
+        const messageBox = document.createElement('div');
+        messageBox.className = 'message-box';
+        messageBox.textContent = messageText;
+
+        document.getElementById(containerId).appendChild(messageBox);
+        setTimeout(() => {
+            messageBox.remove();
+        }, 5000);
+    };
+
+    window.addEventListener('load', async () => {
+        const urlParams = new URLSearchParams(window.location.search);
+        const signupSuccess = urlParams.get('signup');
+        const loginSuccess = urlParams.get('message');
+        
+        const users = await fetchUsers();
+
+        const signupButton = document.getElementById('signup');
+        const logoutButton = document.getElementById('logout');
+
+        if (users.length) {
+            const lastUser = users[users.length - 1];
+            signupButton.textContent = `Hi ${lastUser.name}`;
+
+            if (signupSuccess === 'success') {
+                signupButton.textContent = `Hi ${lastUser.name}`;
+                signupButton.dataset.loggedIn = "true"; // Mark as logged in
+                displayMessage('message', 'Thank you for registering!');
+                
+                // Show logout button when the user is logged in
+                logoutButton.style.display = "none";
+                
+                // Remove query parameter after displaying the message
+                const newUrl = window.location.href.split('?')[0];
+                window.history.replaceState({}, document.title, newUrl);
+            } else if (signupButton.dataset.loggedIn !== "true") {
+                // If the user is not logged in, show default "SignUp" button
+                signupButton.textContent = "SignUp";
+                signupButton.dataset.loggedIn = "false";
+                logoutButton.style.display = "none";
+            }
+        }
+        if (loginSuccess === 'success') {
+            displayMessage('message', 'You are logged in successfully!');
+            const newUrl = window.location.href.split('?')[0];
+                window.history.replaceState({}, document.title, newUrl);
+        }
+
+
+        signupButton.addEventListener('click', () => {
+            const loggedInUser = signupButton.dataset.loggedIn === "true";
+
+            if (loggedInUser) {
+                logoutButton.style.display = "inline-block"; // Show logout button
+            } else {
+                handleSignupClick(); // Redirect to signup page if not logged in
+            }
+        });
+
+        logoutButton.addEventListener('click', handleLogoutClick);
+    });
+</script>
+
+</html>

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register for Exam</title>
+    <style>
+        /* Global styles */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    margin: 0;
+    padding: 0;
+}
+
+/* Container */
+.container {
+    max-width: 700px;
+    margin: 50px auto;
+    padding: 30px;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+    text-align: center;
+    color: #004080;
+    margin-bottom: 30px;
+}
+
+/* Form Layout */
+form div {
+    margin-bottom: 20px;
+}
+
+/* Label */
+label {
+    font-weight: bold;
+    display: block;
+    margin-bottom: 5px;
+    font-size: 16px;
+    color: #333;
+}
+
+/* Input Fields */
+input[type="text"], input[type="email"], input[type="date"], select, textarea {
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+    background-color: #f9f9f9;
+}
+
+/* Input Fields - Focus effect */
+input[type="text"]:focus, input[type="email"]:focus, input[type="date"]:focus, select:focus, textarea:focus {
+    border-color: #004080;
+    outline: none;
+    background-color: #fff;
+}
+
+/* Exam Center Preferences */
+.form-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.form-row div {
+    flex: 1;
+}
+
+.form-row input, .form-row select {
+    width: 100%;
+}
+
+/* Button */
+button {
+    background-color: #004080;
+    color: white;
+    padding: 12px 20px;
+    font-size: 18px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    width: 100%;
+}
+
+button:hover {
+    background-color: #0066cc;
+}
+
+/* Additional Styles for Textarea */
+textarea {
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background-color: #f9f9f9;
+    box-sizing: border-box;
+}
+
+/* Checkbox Section */
+label input[type="checkbox"] {
+    margin-right: 10px;
+}
+
+a {
+    color: #0066cc;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* Responsive design for smaller screens */
+@media (max-width: 768px) {
+    .form-row {
+        flex-direction: column;
+    }
+
+    .form-row div {
+        margin-bottom: 15px;
+    }
+}
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Register for Exam</h1>
+        <form>
+            <!-- Personal Details Section -->
+            <div>
+                <label for="name">Full Name:</label>
+                <input type="text" id="name" name="name" placeholder="Your Full Name" required>
+            </div>
+            <div>
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" placeholder="you@example.com" required>
+            </div>
+
+            <!-- Exam Details Section -->
+            <div>
+                <label for="exam-type">Exam Type:</label>
+                <select id="exam-type" name="exam-type" required>
+                    <option value="books">Books</option>
+                    <option value="data-structures">Data Structures</option>
+                    <option value="ethical-hacking">Ethical Hacking</option>
+                </select>
+            </div>
+
+            <!-- Exam Center Preferences Section -->
+            <div class="form-row">
+                <div class="exam-center">
+                    <label for="exam-center-1">Preferred Exam Center 1:</label>
+                    <input type="text" id="exam-center-1" name="exam-center-1" placeholder="City/Center Name" required>
+                </div>
+                <div class="exam-center">
+                    <label for="exam-center-2">Preferred Exam Center 2:</label>
+                    <input type="text" id="exam-center-2" name="exam-center-2" placeholder="City/Center Name" required>
+                </div>
+                <div class="exam-center">
+                    <label for="exam-center-3">Preferred Exam Center 3:</label>
+                    <input type="text" id="exam-center-3" name="exam-center-3" placeholder="City/Center Name" required>
+                </div>
+            </div>
+
+            <!-- Exam Date Selection -->
+            <div>
+                <label for="exam-date">Preferred Exam Date:</label>
+                <input type="date" id="exam-date" name="exam-date" required>
+            </div>
+
+            <!-- Additional Information Section -->
+            <div>
+                <label for="comments">Additional Comments:</label>
+                <textarea id="comments" name="comments" placeholder="Any special requirements or comments?" rows="4"></textarea>
+            </div>
+
+            <!-- Terms and Conditions -->
+            <div>
+                <label>
+                    <input type="checkbox" name="terms" required> I agree to the <a href="#">terms and conditions</a>.
+                </label>
+            </div>
+
+            <!-- Submit Button -->
+            <div>
+                <button type="submit" onclick="alert('You are successfully registered for exam!')">Register Now</button>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

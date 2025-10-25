@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Documents</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #004080, #0080ff);
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+        .container {
+            max-width: 600px;
+            margin: 40px auto;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        .header {
+            background-color: #004080;
+            color: white;
+            padding: 20px;
+            border-radius: 10px 10px 0 0;
+            text-align: center;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 24px;
+        }
+        form {
+            padding: 20px;
+        }
+        form .form-group {
+            margin-bottom: 15px;
+        }
+        form label {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 5px;
+        }
+        form input, form textarea, form select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        form input[type="file"] {
+            padding: 5px;
+        }
+        form button {
+            background-color: #004080;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        form button:hover {
+            background-color: #0080ff;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Upload Your Documents</h1>
+        </div>
+        <form id="upload-form" enctype="multipart/form-data">
+            <div class="form-group">
+                <label for="name">Enter Your Name:</label>
+                <input type="text" id="name" placeholder="Your Full Name" pattern="[A-Za-z\s]+" title="Please enter only letters and spaces" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Enter Your Email:</label>
+                <input type="email" id="email" placeholder="you@example.com" required>
+            </div>
+            <div class="form-group">
+                <label for="file-name">File Name:</label>
+                <input type="text" id="file-name" placeholder="Name of the File" required>
+            </div>
+            <div class="form-group">
+                <label for="file-description">File Description:</label>
+                <textarea id="file-description" rows="4" placeholder="Brief Description of the File"></textarea>
+            </div>
+            <div class="form-group">
+                <label for="category">Select File Category:</label>
+                <select id="category" required>
+                    <option value="" disabled selected>Choose a category</option>
+                    <option value="personal">Personal</option>
+                    <option value="business">Business</option>
+                    <option value="academic">Academic</option>
+                    <option value="others">Others</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="file-upload">Upload Your File:</label>
+                <input type="file" id="file-upload" name="file" accept=".pdf,.doc,.docx,.jpg,.png" required>
+            </div>
+            <div class="form-group">
+                <button type="submit" onclick="upload()">Upload File</button>
+            </div>
+            <div class="form-group">
+                <button type="button" onclick="showSavedFiles()">Show Saved Files</button>
+            </div>
+        </form>
+        
+    </div>
+    <div class="footer">
+        &copy; 2024 ThinkSeed. All rights reserved.
+    </div>
+</body>
+<script>
+    var uploadedFiles = JSON.parse(localStorage.getItem('uploadedFiles')) || [];
+
+    function upload() {
+        var name = document.getElementById('name').value;
+        var email = document.getElementById('email').value;
+        var fileName = document.getElementById('file-name').value;
+        var fileDescription = document.getElementById('file-description').value;
+        var category = document.getElementById('category').value;
+        var fileUpload = document.getElementById('file-upload').files[0];
+
+        if (name && email && fileName && category && fileUpload) {
+            var fileDetails = {
+                name: fileName,
+                description: fileDescription,
+                category: category,
+                file: fileUpload.name
+            };
+
+            uploadedFiles.push(fileDetails);
+            localStorage.setItem('uploadedFiles', JSON.stringify(uploadedFiles));
+            alert('File uploaded successfully.');
+            clearForm();
+        } else {
+            alert('Please fill in all required fields.');
+        }
+    }
+
+    function showSavedFiles() {
+        window.location.href = 'savedFiles.html';
+    }
+
+    function clearForm() {
+        document.getElementById('name').value = '';
+        document.getElementById('email').value = '';
+        document.getElementById('file-name').value = '';
+        document.getElementById('file-description').value = '';
+        document.getElementById('category').value = '';
+        document.getElementById('file-upload').value = '';
+    }
+</script>
+
+</html>

@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weekly Test Interface</title>
+    <link rel="stylesheet" href="Test.css">
+</head>
+
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Database Management System : Weekly Test</h1>
+            <button class="viewinst" onclick="instruct()">View Instructions</button>
+            <input class="submit" type="button" name="" id="submitTest" value="Submit Test">
+        </header>
+        <div class="timer"></div>
+        <div class="main-content">
+            <div class="question-section">
+                <div class="question-header">
+                    <span class="marks"><strong>Marks:
+                        </strong> <strong class="pos">+1</strong> <strong class="neg">-0.33</strong></span>
+                    <span class="type">Type: Single</span>
+                </div>
+                <h2 class="question-text" id="questionText"></h2>
+                <div class="options" id="optionsContainer">
+                    <label><input type="radio" name="question" value="A"> (A) Option 1</label>
+                    <label><input type="radio" name="question" value="B"> (B) Option 2</label>
+                    <label><input type="radio" name="question" value="C"> (C) Option 3</label>
+                    <label><input type="radio" name="question" value="D"> (D) Option 4</label>
+                </div>
+            </div>
+            <aside class="sidebar">
+                <div class="status">
+                    <p><span class="status-green">0</span> Answered</p>
+                    <p><span class="status-red">1</span> Not Answered</p>
+                    <p><span class="status-purple">0</span> Mark for review</p>
+                    <p><span class="status-gray">9</span> Not Visited</p>
+                </div>
+                <div class="question-nav" id="questionNav">
+                    <button onclick="navigateToQuestion(0)">1</button>
+                    <button onclick="navigateToQuestion(1)">2</button>
+                    <button onclick="navigateToQuestion(2)">3</button>
+                    <button onclick="navigateToQuestion(3)">4</button>
+                    <button onclick="navigateToQuestion(4)">5</button>
+                    <button onclick="navigateToQuestion(5)">6</button>
+                    <button onclick="navigateToQuestion(6)">7</button>
+                    <button onclick="navigateToQuestion(7)">8</button>
+                    <button onclick="navigateToQuestion(8)">9</button>
+                    <button onclick="navigateToQuestion(9)">10</button>
+                </div>
+            </aside>
+        </div>
+        <div class="controls">
+            <label><input type="checkbox" id="markReview" onclick="purpleBox()"> Mark for Review</label>
+            <button class="save-button" id="saveNextButton">Save & Next</button>
+        </div>
+    </div>
+</body>
+
+</html>
+<script>
+
+    function instruct() {
+        window.location.href = 'instruct.html';
+    }
+
+    const questions = [
+        {
+            text: "The application programmer is responsible to ensure which of the following properties?",
+            options: ["Atomicity", "Consistency", "Isolation", "Durability"],
+            markedForReview: false
+        },
+        {
+            text: "Which of the following is a type of database model?",
+            options: ["Hierarchical", "Relational", "Network", "All of the above"],
+            markedForReview: false
+        },
+        {
+            text: "What does SQL stand for?",
+            options: ["Structured Query Language", "Standard Query Language", "System Query Language", "Server Query Language"],
+            markedForReview: false
+        },
+        {
+            text: "Which key is used to uniquely identify a row in a table?",
+            options: ["Primary Key", "Foreign Key", "Unique Key", "Candidate Key"],
+            markedForReview: false
+        },
+        {
+            text: "What is the purpose of normalization in a database?",
+            options: ["Reduce redundancy", "Improve performance", "Increase complexity", "Enhance security"],
+            markedForReview: false
+        },
+        {
+            text: "Which of the following is a NoSQL database?",
+            options: ["MongoDB", "MySQL", "PostgreSQL", "Oracle"],
+            markedForReview: false
+        },
+        {
+            text: "In a relational database, what is a relation?",
+            options: ["Table", "Row", "Column", "Database"],
+            markedForReview: false
+        },
+        {
+            text: "What is the function of a foreign key?",
+            options: ["Connect tables", "Ensure uniqueness", "Improve performance", "Encrypt data"],
+            markedForReview: false
+        },
+        {
+            text: "Which language is used to define database schema?",
+            options: ["DDL", "DML", "DCL", "TCL"],
+            markedForReview: false
+        },
+        {
+            text: "Which of the following is a transaction property?",
+            options: ["Atomicity", "Durability", "Isolation", "All of the above"],
+            markedForReview: false
+        }
+    ];
+
+    
+
+    let currentQuestionIndex = 0;
+
+    function loadQuestion(index) {
+        const questionText = document.getElementById("questionText");
+        const optionsContainer = document.getElementById("optionsContainer");
+        const markReviewCheckbox = document.getElementById("markReview");
+
+        // Load the question and options
+        questionText.innerHTML = `<span class="question-number">${index + 1}.</span> ${questions[index].text}`;
+        optionsContainer.innerHTML = "";
+
+        questions[index].options.forEach((option, i) => {
+            const optionElement = document.createElement("label");
+            optionElement.innerHTML = `<input type="radio" name="question" value="${option}" onclick="handleOptionSelection()"> (${String.fromCharCode(65 + i)}) ${option}`;
+            optionsContainer.appendChild(optionElement);
+        });
+
+        // Reset the Mark for Review checkbox
+        markReviewCheckbox.checked = questions[index].markedForReview;
+    }
+
+    function navigateToQuestion(index) {
+        currentQuestionIndex = index;
+        loadQuestion(index);
+
+        updateActiveQuestionButton(index);
+    }
+
+    function updateActiveQuestionButton(index) {
+        const navButtons = document.getElementById("questionNav").children;
+        Array.from(navButtons).forEach(button => button.classList.remove("blue"));
+        navButtons[index].classList.add("blue");
+    }
+
+
+    document.getElementById("saveNextButton").addEventListener("click", function () {
+        const navButtons = document.getElementById("questionNav").children;
+        const options = document.querySelectorAll("input[name='question']");
+
+        // Check if any radio button is selected
+        const isAnswered = Array.from(options).some(option => option.checked);
+
+        // If answered, mark the current button green
+        if (isAnswered) {
+            navButtons[currentQuestionIndex].classList.remove("gray");
+            navButtons[currentQuestionIndex].classList.remove("blue");
+            navButtons[currentQuestionIndex].classList.add("green");
+            navButtons[currentQuestionIndex].classList.remove("red"); // Remove red if previously set
+        } else {
+            navButtons[currentQuestionIndex].classList.remove("gray");
+            navButtons[currentQuestionIndex].classList.remove("blue");
+            navButtons[currentQuestionIndex].classList.add("red");
+            navButtons[currentQuestionIndex].classList.remove("green"); // Remove green if previously set
+        }
+
+        // Move to the next question
+        if (currentQuestionIndex < questions.length - 1) {
+            currentQuestionIndex++;
+            loadQuestion(currentQuestionIndex);
+            updateActiveQuestionButton(currentQuestionIndex);
+        }
+    });
+
+    document.getElementById("submitTest").addEventListener("click", function () {
+        const confirmSubmit = confirm("Do you want to submit?");
+        if (confirmSubmit) {
+            window.location.href = 'result.html';
+        } else {
+            alert("Submission canceled.");
+        }
+    });
+
+    // Initial load
+    loadQuestion(0);
+
+    const navButtons = document.getElementById("questionNav").children;
+    Array.from(navButtons).forEach(button => {
+        button.classList.add("gray");
+    });
+
+    function purpleBox() {
+        const navButtons = document.getElementById("questionNav").children;
+
+        // Get the "Mark for Review" checkbox
+        const markReviewCheckbox = document.getElementById("markReview");
+        questions[currentQuestionIndex].markedForReview = markReviewCheckbox.checked;
+
+        const navButton = document.getElementById("questionNav").children[currentQuestionIndex];
+        if (markReviewCheckbox.checked) {
+            navButton.classList.add("purple");
+        } else {
+            navButton.classList.remove("purple");
+        }
+    }
+    function handleOptionSelection() {
+        const markReviewCheckbox = document.getElementById("markReview");
+        if (markReviewCheckbox.checked) {
+            markReviewCheckbox.checked = false;
+            questions[currentQuestionIndex].markedForReview = false;
+    
+            const navButton = document.getElementById("questionNav").children[currentQuestionIndex];
+            navButton.classList.remove("red");
+            navButton.classList.remove("purple");
+        }
+    }
+
+    /*conv in secs*/
+    let timeRem=1800;
+    const timer=document.querySelector('.timer');
+
+    /*MM:SS*/
+    function  formatTime(secs){
+        const mins=Math.floor(secs/60);
+        const seconds=secs%60;
+        return `${String(mins).padStart(2,'0')}:${String(seconds).padStart(2,'0')}`;
+    }
+
+    function updateTimer(){
+        if (timeRem > 0){
+            if(timeRem <=60){
+                timer.style.color='red';
+            }
+            timeRem--;
+            timer.textContent=`⏱️${formatTime(timeRem)}`;
+        }
+        
+        else{
+            clearInterval(timerInterval);
+            alert("Time is up! Submitting the test.")
+            window.location.href='result.html';
+            
+        }
+    }
+    const timerInterval = setInterval(updateTimer, 1000);
+    timerElement.textContent = `⏱️ ${formatTime(timeRemaining)}`;
+
+
+</script>
+<style>
+    .gray {
+        background-color: lightgray;
+        color: black;
+    }
+
+    .green {
+        background-color: green !important;
+        color: white;
+    }
+
+    .red {
+        background-color: red !important;
+        color: white;
+    }
+
+    .purple {
+        background-color: purple !important;
+        color: white;
+    }
+
+    .blue {
+        background-color: lightblue !important;
+        color: white;
+        
+    }
+    
+    
+</style>

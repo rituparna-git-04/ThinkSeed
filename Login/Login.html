@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page</title>
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+    <div class="container">
+        <div class="left">
+            <div>
+                <img src="Screenshot (859).png" alt="Headphones and Notebooks">
+                <h1>Welcome Back!<br>Log in to continue.</h1>
+            </div>
+        </div>
+        <div class="right">
+            <h2>Log in</h2>
+            <div class="social-login">
+                <button class="google-btn">Continue with Google</button>
+                <button class="facebook-btn">Continue with Facebook</button>
+            </div>
+            <form id="login-form">
+                <div class="input-group">
+                    <label for="username">Username<strong style="color: red;">*</strong></label>
+                    <input type="text" id="Name" placeholder="Username" required>
+                </div>
+                <div class="input-group">
+                    <label for="email">Email<strong style="color: red;">*</strong></label>
+                    <input type="email" id="email" placeholder="user@email.com" required>
+                </div>
+                <div class="input-group">
+                    <label for="password">Password<strong style="color: red;">*</strong></label>
+                    <input type="password" id="password" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="login-btn">Log In</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
+<script>
+    console.log("Script loaded and executed.");
+    document.getElementById('login-form').addEventListener('submit', loggedin);
+
+    async function loggedin(event) {
+        event.preventDefault(); 
+        console.log("Login function triggered"); 
+
+        const name = document.getElementById('Name').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const password = document.getElementById('password').value.trim();
+
+        console.log("Name:", name, "Email:", email, "Password:", password);
+
+        if (!name || !email || !password) {
+            alert("Please fill in all required fields.");
+            return false;
+        }
+
+        try {
+            const response = await fetch('http://localhost:8000/users');
+            if (!response.ok) {
+                throw new Error(`Failed to fetch user data. HTTP Status: ${response.status}`);
+            }
+
+            const users = await response.json();
+            console.log("Fetched users:", users);
+
+            const user = users.find(user => user.name === name && user.password === password);
+
+            if (user) {
+                alert('Login successful.');
+                window.location.href = '../HomePage/homePage.html?message=success';
+            } else {
+                alert('Invalid username or password!');
+                clearform();
+            }
+        } catch (error) {
+            console.error("Error during login:", error);
+            alert("An error occurred while logging in. Please try again.");
+        }
+    }
+
+    function clearform() {
+        document.getElementById('Name').value = '';
+        document.getElementById('email').value = '';
+        document.getElementById('password').value = '';
+    }
+</script>
